@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Deadline Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <header class="app-header">
+      <h1>Student Deadline Tracker</h1>
+      <p class="subtitle">Track assignments, due dates, and urgency levels.</p>
+    </header>
+
+    <nav class="view-tabs">
+      <button class="tab-btn active" id="tab-list"     onclick="switchView('list')">List</button>
+      <button class="tab-btn"        id="tab-calendar" onclick="switchView('calendar')">Calendar</button>
+      <button class="tab-btn"        id="tab-kanban"   onclick="switchView('kanban')">Kanban</button>
+      <button class="tab-btn"        id="tab-gantt"    onclick="switchView('gantt')">Gantt</button>
+    </nav>
+
+    <div class="card">
+      <div class="form-basic">
+        <div class="field">
+          <label for="moduleInput">Module</label>
+          <input type="text" id="moduleInput" placeholder="e.g. CI601" />
+        </div>
+        <div class="field">
+          <label for="taskInput">Task</label>
+          <input type="text" id="taskInput" placeholder="e.g. Final Report" />
+        </div>
+        <div class="field">
+          <label for="dateInput">Due Date</label>
+          <input type="date" id="dateInput" />
+        </div>
+        <div class="field">
+          <label for="priorityInput">Priority</label>
+          <select id="priorityInput">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="expand-btn" id="expandBtn" onclick="toggleExpandedForm()">+ More options</button>
+
+      <div id="expandedForm" class="hidden">
+        <div class="form-expanded">
+          <div class="field">
+            <label for="startDateInput">Start Date (Open Period)</label>
+            <input type="date" id="startDateInput" />
+          </div>
+          <div class="field">
+            <label for="recurringInput">Recurring</label>
+            <select id="recurringInput">
+              <option value="none">None</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+          <div class="field milestone-field">
+            <label class="milestone-label">
+              <input type="checkbox" id="milestoneInput" />
+              Mark as Milestone
+            </label>
+          </div>
+        </div>
+        <div class="subtask-section">
+          <p class="field-label">Subtasks</p>
+          <div id="subtaskInputs"></div>
+          <button type="button" class="add-subtask-btn" onclick="addSubtaskInput()">+ Add subtask</button>
+        </div>
+
+        <div class="notes-form-section">
+          <label for="notesInput" class="field-label">Notes</label>
+          <textarea id="notesInput" class="notes-textarea" placeholder="Add any notes, links, or instructions..." rows="3"></textarea>
+        </div>
+
+        <div class="attach-form-section">
+          <p class="field-label">Attach Files</p>
+          <label class="attach-label-btn">
+            <input type="file" id="filesInput" multiple style="display:none" onchange="updateFormFilePreview(this.files)" />
+            + Choose files
+          </label>
+          <div id="filePreview" class="file-preview-list"></div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="addDeadline()">Add Deadline</button>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="searchFilter" placeholder="Search tasks..." oninput="renderCurrentView()" />
+      <select id="priorityFilter" onchange="renderCurrentView()">
+        <option value="all">All Priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <select id="statusFilter" onchange="renderCurrentView()">
+        <option value="all">All Statuses</option>
+        <option value="active">Active</option>
+        <option value="done">Done</option>
+        <option value="overdue">Overdue</option>
+      </select>
+      <select id="moduleFilter" onchange="renderCurrentView()">
+        <option value="all">All Modules</option>
+      </select>
+    </div>
+
+    <div id="summaryBar" class="summary-bar"></div>
+
+    <div id="view-list"     class="view-container"></div>
+    <div id="view-calendar" class="view-container hidden"></div>
+    <div id="view-kanban"   class="view-container hidden"></div>
+    <div id="view-gantt"    class="view-container hidden"></div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
